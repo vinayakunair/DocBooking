@@ -1,0 +1,29 @@
+<h1>Patient Dashbaord</h1>
+<p>Name : {{pro}}</p>
+<p>Age : {{pro.age}}</p>
+<p>email : {{pro.email}}</p>
+<p>phone : {{pro.phone}}</p>
+<img src="" alt="">
+
+
+<a href="{% url 'edit_patient' pro.id %}">
+    <button>edit</button>
+</a>
+
+<h1>All doctors</h1>
+
+{%for i in doc%}
+
+<p>{{i.username}}</p>
+<a href="{% url 'book_now' i.id %}">
+<button>Book now</button>
+
+</a>
+
+{%endfor%}
+
+<br>
+<br><br><br><br><br>
+<a href="{% url 'my_books'%}">
+<button>my books</button>
+</a>

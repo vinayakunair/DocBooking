@@ -1,0 +1,59 @@
+<div class="docbod">
+        <h1>Doctor dashboard</h1>
+        <p>Name : {{pro}}</p>
+        <p>Spec : {{pro.specilization}}</p>
+        <img src="" alt="">
+
+
+        <a href="">
+            <button>Edit profile</button>
+        </a>
+        <br>
+        <br>
+        <h1>Bookings</h1>
+
+
+        {%for i in book%}
+
+        <div class="details"    style="display: flex; gap:50px">
+            <p>{{i.patient}}</p>
+            <p>{{i.book_status}}</p>
+            <p>{{i.symtoms}}</p>
+
+        </div>
+
+        <div class="details">
+            <a href="{% url 'accept_booking' i.id%}">
+                <button>
+                    accept
+                </button>
+            </a>
+            <br>
+            <br>
+            <a href="{% url 'reject_booking' i.id %}">
+                <button>
+                    reject
+                </button>
+            </a>
+        </div>
+        {%endfor%}
+
+</div>
+
+        <style>
+            body{
+                    background-color: aqua;
+                    display: flex;
+                    justify-content: center;
+                    
+            }
+            .docbod{
+            
+                flex-direction: column;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                
+                
+            }
+        </style>
