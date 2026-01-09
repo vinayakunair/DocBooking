@@ -132,3 +132,6 @@ def rejectbooking(request,bid):
     boo.book_status = 'rejected'
     boo.save()
     return redirect(dashboard)
+
+
+
